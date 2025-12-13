@@ -10,12 +10,10 @@
 #include <sys/socket.h>
 #include <sys/types.h>
 
-void handle_client(int sock) {
-    ssize_t n;
-    char buffer[256];
+void handle_client(const int sock) {
+    char buffer[256] = {0};
 
-    memset(buffer, 0, sizeof(buffer));
-    n = read(sock, buffer, 255);
+    ssize_t n = read(sock, buffer, 255);
     if (n < 0) error("ERROR reading from socket");
     printf("Here is the message: %s\n", buffer);
 
@@ -23,9 +21,8 @@ void handle_client(int sock) {
     if (n < 0) error("ERROR writing to socket");
 }
 
-int start_server(int port) {
+int start_server(const int port) {
     socklen_t clilen;
-    int pid;
     struct sockaddr_in serv_addr, cli_addr;
 
     int sockfd = socket(AF_INET, SOCK_STREAM, 0);
@@ -55,7 +52,7 @@ int start_server(int port) {
         int newsockfd = accept(sockfd, (struct sockaddr *) &cli_addr, &clilen);
         if (newsockfd < 0)
             error("ERROR on accept");
-        pid = fork();
+        const int pid = fork();
         if (pid < 0)
             error("ERROR on fork");
         if (pid == 0) {
