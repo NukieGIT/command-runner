@@ -7,4 +7,6 @@ add_executable(ShateriumConnector
     main.c
     server.c
     error.c
+        csvparser.c
+        csvparser.h
 )
