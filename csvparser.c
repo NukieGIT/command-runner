@@ -122,8 +122,7 @@ char *csv_read_at(const struct CSVFile *csv, const size_t row, const size_t col)
     free(line);
     line = NULL;
 
-    char *field;
-    strcpy(field, fields[col]);
+    char *field = strdup(fields[col]);
     for (size_t j = 0; j < csv->dimensions.cols; ++j) {
         free(fields[j]);
     }
