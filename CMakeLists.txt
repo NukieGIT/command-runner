@@ -9,4 +9,6 @@ add_executable(ShateriumConnector
     error.c
         csvparser.c
         csvparser.h
+        command_runner.c
+        command_runner.h
 )
