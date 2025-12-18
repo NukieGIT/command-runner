@@ -22,7 +22,6 @@ int main(const int argc, char *argv[]) {
     const int portno = (int) portval;
 
     command_runner_init(argv[2]);
-    run_command(2);
 
     return start_server(portno);
 }

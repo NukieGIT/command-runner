@@ -3,6 +3,8 @@ project(ShateriumConnector C)
 
 set(CMAKE_C_STANDARD 11)
 
+configure_file(${CMAKE_CURRENT_SOURCE_DIR}/command_runner.csv ${CMAKE_CURRENT_BINARY_DIR} COPYONLY)
+
 add_executable(ShateriumConnector
     main.c
     server.c

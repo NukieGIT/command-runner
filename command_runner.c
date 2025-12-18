@@ -2,6 +2,7 @@
 
 #include <stdlib.h>
 #include <string.h>
+#include <unistd.h>
 
 #include "csvparser.h"
 
@@ -14,7 +15,7 @@ bool command_runner_init(const char *data_path) {
     return command_runner_data_csv != NULL;
 }
 
-ssize_t run_command(const unsigned char id) {
+ssize_t run_command(const unsigned char id, char **results, size_t *results_size) {
     struct Command *cmd = get_command_by_id(id);
     if (cmd == NULL) {
         fprintf(stderr, "Could not find command with id: %u\n", id);
@@ -32,16 +33,42 @@ ssize_t run_command(const unsigned char id) {
         return -1;
     }
 
-    char buffer[255];
-    int nbytes;
-    while ((nbytes = fread(buffer, 1, 255, pipe)) > 0) {
-        printf("%.*s", nbytes, buffer);
+    char buffer[256];
+    char *result = malloc(1);
+    size_t len = 0;
+    if (result == NULL) {
+        fprintf(stderr, "malloc failed for result\n");
+    } else {
+        result[0] = '\0';
+
+        while (fgets(buffer, sizeof buffer, pipe) != NULL) {
+            const size_t s = strlen(buffer);
+            char *tmp = realloc(result, len + s + 1);
+            if (tmp == NULL) {
+                fprintf(stderr, "realloc failed for result\n");
+                free(result);
+                result = NULL;
+                len = 0;
+                break;
+            }
+            result = tmp;
+            memcpy(result + len, buffer, s + 1);
+            len += s;
+        }
     }
 
     if (cmd->should_return_output) {
-
+        *results = result;
+        *results_size = len;
+        printf("================ Command Output (ID: %u) ================\n", cmd->id);
+        printf("%s\n", result);
+        printf("=========================================================\n");
     } else {
-
+        printf("================ Command Output (ID: %u) ================\n", cmd->id);
+        printf("%s\n", result);
+        printf("=========================================================\n");
+        free(result);
+        result = NULL;
     }
 
     free(cmd->command);
