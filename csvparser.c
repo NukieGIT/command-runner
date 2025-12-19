@@ -7,7 +7,7 @@
 struct CSVFile *csv_init(const char *filepath, const struct CSVConfig config) {
     FILE *file = fopen(filepath, "r");
     if (file == NULL) {
-        fprintf(stderr, "ERROR could not open file %s: %s\n", filepath, strerror(errno));
+        fprintf(stderr, "Could not open file %s: %s\n", filepath, strerror(errno));
         return NULL;
     }
 
@@ -31,7 +31,7 @@ void csv_close(struct CSVFile *csv) {
 }
 
 struct CSVDimensions csv_get_dimensions(struct CSVFile *csv) {
-    const struct CSVDimensions err = { .rows = -1, .cols = -1 };
+    const struct CSVDimensions err = {.rows = -1, .cols = -1};
     if (csv == NULL || csv->file == NULL) {
         return err;
     }
@@ -67,7 +67,7 @@ struct CSVDimensions csv_get_dimensions(struct CSVFile *csv) {
         // Empty file after header => zero rows/cols if EOF, else error
         if (feof(file)) {
             fseek(file, original_pos, SEEK_SET);
-            const struct CSVDimensions d0 = { .rows = 0, .cols = 0 };
+            const struct CSVDimensions d0 = {.rows = 0, .cols = 0};
             return d0;
         }
         fseek(file, original_pos, SEEK_SET);
@@ -80,7 +80,7 @@ struct CSVDimensions csv_get_dimensions(struct CSVFile *csv) {
         if (*p == delim) cols++;
     }
     cols = cols + 1; // fields = delimiters + 1
-    rows = 1;        // first data row read
+    rows = 1; // first data row read
 
     while (getline(&line, &n, file) >= 0) {
         rows++;
@@ -91,7 +91,7 @@ struct CSVDimensions csv_get_dimensions(struct CSVFile *csv) {
 
     fseek(file, original_pos, SEEK_SET);
 
-    const struct CSVDimensions d = { .rows = rows, .cols = cols };
+    const struct CSVDimensions d = {.rows = rows, .cols = cols};
     return d;
 }
 

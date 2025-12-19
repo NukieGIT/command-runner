@@ -1,5 +1,4 @@
 ﻿#include "server.h"
-#include "error.h"
 
 #include <errno.h>
 #include <signal.h>
@@ -36,9 +35,9 @@ static ssize_t write_all(const int fd, const void *buf, const size_t count) {
             if (errno == EINTR) continue;
             return -1;
         }
-        total += (size_t)n;
+        total += (size_t) n;
     }
-    return (ssize_t)total;
+    return (ssize_t) total;
 }
 
 static void send_response(const int sock, const unsigned char status, const char *result, const size_t results_size) {
@@ -65,7 +64,7 @@ void handle_client(const int sock) {
     unsigned char id;
 
     // Reading a single byte is guaranteed because of TCP's byte stream -> no need for read_all helper
-    ssize_t n = read(sock, &id, 1);
+    const ssize_t n = read(sock, &id, 1);
     if (n < 0) perror("Failed to read from socket");
     printf("Received command id: %hhu\n", id);
 

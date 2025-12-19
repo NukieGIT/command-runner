@@ -11,7 +11,7 @@ static struct CSVFile *command_runner_data_csv = NULL;
 static struct Command *get_command_by_id(unsigned char id);
 
 bool command_runner_init(const char *data_path) {
-    command_runner_data_csv = csv_init(data_path, (struct CSVConfig){ .delimiter = ',', .has_header = true });
+    command_runner_data_csv = csv_init(data_path, (struct CSVConfig){.delimiter = ',', .has_header = true});
     return command_runner_data_csv != NULL;
 }
 
@@ -99,10 +99,10 @@ static struct Command *get_command_by_id(const unsigned char id) {
             fprintf(stderr, "Invalid id field at row: %d\n", i);
             continue;
         }
-        free((void *)field_id_str);
+        free((void *) field_id_str);
         field_id_str = NULL;
 
-        const unsigned char field_id = (unsigned char)field_id_long;
+        const unsigned char field_id = (unsigned char) field_id_long;
         if (field_id != id) {
             continue;
         }
@@ -115,7 +115,7 @@ static struct Command *get_command_by_id(const unsigned char id) {
 
         const char *should_return_output_str = csv_read_at(command_runner_data_csv, i, 2);
         if (should_return_output_str == NULL) {
-            free((void *)command_str);
+            free((void *) command_str);
             command_str = NULL;
             fprintf(stderr, "Could not read should_return_output field at row: %d\n", i);
             continue;
@@ -126,9 +126,9 @@ static struct Command *get_command_by_id(const unsigned char id) {
         cmd->command = strdup(command_str);
         cmd->should_return_output = strcmp(should_return_output_str, "true") == 0;
 
-        free((void *)command_str);
+        free((void *) command_str);
         command_str = NULL;
-        free((void *)should_return_output_str);
+        free((void *) should_return_output_str);
         should_return_output_str = NULL;
 
         return cmd;
