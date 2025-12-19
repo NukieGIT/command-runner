@@ -1,0 +1,4 @@
+﻿id,exec,should return output
+0,echo woo,true
+4,echo yoyo,false
+2,ls,true
