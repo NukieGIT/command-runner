@@ -93,7 +93,7 @@ int start_server(const int port) {
     const int sockfd = socket(AF_INET, SOCK_STREAM, 0);
     if (sockfd < 0) {
         perror("Failed to open the socket");
-        exit(1);
+        exit(EXIT_FAILURE);
     }
 
     // Enable address reuse to avoid 'Address already in use' on restart
@@ -110,13 +110,13 @@ int start_server(const int port) {
     if (bind(sockfd, (struct sockaddr *) &serv_addr, sizeof(serv_addr)) < 0) {
         perror("Failed to bind the socket");
         close(sockfd);
-        exit(1);
+        exit(EXIT_FAILURE);
     }
 
     if (listen(sockfd, 5) < 0) {
         perror("Failed to listen on the socket");
         close(sockfd);
-        exit(1);
+        exit(EXIT_FAILURE);
     }
 
     clilen = sizeof(cli_addr);
@@ -159,7 +159,7 @@ int start_server(const int port) {
             handle_client(newsockfd);
             close(newsockfd);
             printf("Child process %d done handling client %s\n", getpid(), client_ip);
-            exit(0);
+            exit(EXIT_SUCCESS);
         }
         close(newsockfd);
     }
