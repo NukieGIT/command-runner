@@ -130,6 +130,15 @@ int start_server(const int port) {
     if (sigaction(SIGTERM, &sa, NULL) == -1)
         perror("Failed to set SIGTERM handler");
 
+    struct sigaction sa_chld = {0};
+    sa_chld.sa_handler = SIG_IGN;
+    sigemptyset(&sa_chld.sa_mask);
+    sa_chld.sa_flags = SA_NOCLDWAIT;
+    if (sigaction(SIGCHLD, &sa_chld, NULL) == -1) {
+        perror("Failed to set SIGCHLD handler");
+        exit(EXIT_FAILURE);
+    }
+
     while (running) {
         const int newsockfd = accept(sockfd, (struct sockaddr *) &cli_addr, &clilen);
         if (newsockfd < 0) {
