@@ -1,0 +1,12 @@
+﻿[Unit]
+Description=[Shaterium Connector Service]
+
+[Service]
+Type=simple
+ExecStart=/path/to/ShateriumConnector 9192 /path/to/command_runner.csv
+Restart=on-failure
+StandardOutput=journal
+StandardError=inherit
+
+[Install]
+WantedBy=multi-user.target
