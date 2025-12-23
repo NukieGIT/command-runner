@@ -7,6 +7,9 @@
 #include "server.h"
 
 int main(const int argc, char *argv[]) {
+    setvbuf(stdout, NULL, _IONBF, 0);
+    setvbuf(stderr, NULL, _IONBF, 0);
+
     if (argc < 3) {
         fprintf(stderr, "Port or path to Command Runner CSV not provided\n");
         fprintf(stderr, "Usage: %s <port> <command_runner_csv_path>\n", argv[0]);
