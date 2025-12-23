@@ -1,5 +1,6 @@
 ﻿[Unit]
 Description=[Shaterium Connector Service]
+After=network.target
 
 [Service]
 Type=simple
