@@ -61,10 +61,12 @@ ssize_t run_command(const unsigned char id, char **results, size_t *results_size
         *results = result;
         *results_size = len;
         printf("================ Command Output (ID: %u) ================\n", cmd->id);
+        printf("Command value: %s\n", cmd->command);
         printf("%s\n", result);
         printf("=========================================================\n");
     } else {
         printf("================ Command Output (ID: %u) ================\n", cmd->id);
+        printf("Command value: %s\n", cmd->command);
         printf("%s\n", result);
         printf("=========================================================\n");
         free(result);
