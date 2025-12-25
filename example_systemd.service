@@ -1,10 +1,10 @@
 ﻿[Unit]
-Description=[Shaterium Connector Service]
+Description=[Command Runner Service]
 After=network.target
 
 [Service]
 Type=simple
-ExecStart=/path/to/ShateriumConnector 9192 /path/to/command_runner.csv
+ExecStart=/path/to/CommandRunner 9192 /path/to/command_runner.csv
 Restart=on-failure
 StandardOutput=journal
 StandardError=inherit
